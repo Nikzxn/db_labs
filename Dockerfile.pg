@@ -1,0 +1,7 @@
+FROM postgres:16-bookworm
+ENV POSTGRES_DB=sales_db \
+    POSTGRES_USER=app \
+    POSTGRES_PASSWORD=app_password
+
+COPY ./init/01_schema.sql /docker-entrypoint-initdb.d/
+COPY ./init/02_seed.sql   /docker-entrypoint-initdb.d/

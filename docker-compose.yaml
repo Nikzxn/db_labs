@@ -1,0 +1,11 @@
+services:
+  db:
+    build:
+      context: .
+      dockerfile: Dockerfile.pg     
+    container_name: sales_pg
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+    volumes:
+      - ./sql:/sql
